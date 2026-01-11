@@ -1,0 +1,1277 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Espacio de Repaso - FICDE</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --ficde-azul-dark: #134252;
+            --ficde-azul-light: #2c5c6e;
+            --ficde-naranja: #e68161;
+            --ficde-naranja-hover: #ff9f85;
+            --tarjeta-bg: #f0f4f5;
+            --input-bg: #e2e8eb;
+            --texto-principal: #0f2d38;
+            --texto-secundario: #4a636e;
+            --verde-exito: #2e7d32;
+            --verde-bg: #c8e6c9;
+            --rojo-error: #c62828;
+            --naranja-bg: #ffe0b2;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, var(--ficde-azul-dark) 0%, #0a252e 100%);
+            min-height: 100vh;
+            color: var(--texto-principal);
+            padding: 20px;
+            background-attachment: fixed;
+        }
+
+        .container { max-width: 1200px; margin: 0 auto; }
+
+        header {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            padding: 15px 30px;
+            border-radius: 16px;
+            margin-bottom: 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .logo-img { height: 50px; width: auto; filter: drop-shadow(0 2px 4px rgba(0,0,0,0.3)); }
+
+        .module-tag {
+            background: var(--ficde-naranja);
+            color: white;
+            padding: 8px 20px;
+            border-radius: 30px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+        }
+
+        .welcome-card {
+            background: var(--tarjeta-bg);
+            border-radius: 20px;
+            padding: 40px;
+            text-align: center;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.3);
+            border-bottom: 6px solid var(--ficde-naranja);
+            margin-bottom: 30px;
+        }
+
+        .welcome-title {
+            color: var(--ficde-azul-dark);
+            font-size: 2.2rem;
+            margin-bottom: 10px;
+            font-weight: 800;
+        }
+
+        .fede-avatar-large {
+            width: 140px; height: 140px;
+            margin: 0 auto 20px;
+            border-radius: 50%;
+            background: var(--ficde-naranja);
+            padding: 5px;
+            box-shadow: 0 10px 25px rgba(230, 129, 97, 0.5);
+            cursor: pointer;
+            transition: transform 0.3s;
+            overflow: hidden;
+        }
+
+        .fede-avatar-large:hover { transform: scale(1.1); }
+
+        .fede-avatar-large img {
+            width: 100%; height: 100%;
+            object-fit: cover;
+            border-radius: 50%;
+            border: 4px solid white;
+        }
+
+        .blocks-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 20px;
+        }
+
+        .block-card {
+            background: var(--tarjeta-bg);
+            padding: 30px;
+            border-radius: 16px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            border: 2px solid transparent;
+        }
+
+        .block-card:hover {
+            transform: translateY(-8px);
+            border-color: var(--ficde-naranja);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+
+        .block-icon {
+            font-size: 3rem; margin-bottom: 15px;
+            background: rgba(19, 66, 82, 0.1);
+            width: 70px; height: 70px;
+            display: flex; align-items: center; justify-content: center;
+            border-radius: 50%; color: var(--ficde-azul-dark);
+        }
+
+        .block-title { color: var(--ficde-azul-dark); font-size: 1.3rem; font-weight: 700; margin-bottom: 10px; }
+
+        .block-desc { color: var(--texto-secundario); font-size: 0.9rem; line-height: 1.5; }
+
+        .activity-screen {
+            display: none;
+            grid-template-columns: 280px 1fr;
+            gap: 25px;
+            align-items: start;
+        }
+
+        .activity-screen.active { display: grid; }
+
+        .tutor-sidebar {
+            background: var(--ficde-azul-light);
+            padding: 30px;
+            border-radius: 16px;
+            text-align: center;
+            color: white;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+            position: sticky; top: 20px;
+        }
+
+        .tutor-bubble {
+            background: rgba(255,255,255,0.95);
+            padding: 20px;
+            border-radius: 12px;
+            font-size: 0.95rem;
+            color: var(--ficde-azul-dark);
+            margin-top: 20px;
+            position: relative;
+            text-align: left;
+        }
+
+        .tutor-bubble::after {
+            content: '';
+            position: absolute;
+            top: -10px;
+            left: 50%;
+            border-width: 0 10px 10px;
+            border-style: solid;
+            border-color: transparent transparent rgba(255,255,255,0.95);
+            transform: translateX(-50%);
+        }
+
+        .activity-content {
+            background: var(--tarjeta-bg);
+            padding: 40px;
+            border-radius: 16px;
+            min-height: 500px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        .act-badge {
+            background: var(--ficde-naranja);
+            color: white;
+            padding: 5px 15px;
+            border-radius: 4px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+
+        .act-title { font-size: 1.8rem; color: var(--ficde-azul-dark); margin: 15px 0; font-weight: 800; }
+
+        .act-instruction { font-size: 1.1rem; color: var(--texto-secundario); margin-bottom: 30px; }
+
+        .student-input {
+            width: 100%;
+            height: 150px;
+            padding: 20px;
+            background: var(--input-bg);
+            border: 2px solid transparent;
+            border-radius: 12px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 1rem;
+            color: var(--ficde-azul-dark);
+            transition: all 0.3s;
+        }
+
+        .student-input:focus { background: white; border-color: var(--ficde-naranja); outline: none; }
+
+        .fill-input {
+            border: none;
+            border-bottom: 2px solid var(--ficde-naranja);
+            background: transparent;
+            font-weight: 700;
+            color: var(--ficde-azul-dark);
+            text-align: center;
+            width: 150px;
+            font-size: 1.1rem;
+        }
+
+        .btn-action {
+            width: 100%;
+            padding: 18px;
+            margin-top: 30px;
+            border: none;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 1.1rem;
+            cursor: pointer;
+            background: linear-gradient(90deg, var(--ficde-naranja), #ff9f85);
+            color: white;
+            box-shadow: 0 6px 20px rgba(230, 129, 97, 0.4);
+            transition: transform 0.2s;
+        }
+
+        .btn-action:hover { transform: translateY(-3px); }
+
+        .btn-back {
+            background: transparent;
+            color: var(--texto-secundario);
+            box-shadow: none;
+            border: 2px solid #ccc;
+            margin-top: 15px;
+        }
+
+        .btn-back:hover { background: #e0e0e0; color: var(--ficde-azul-dark); }
+
+        .traffic-row, .checklist-item {
+            background: white;
+            margin-bottom: 12px;
+            padding: 15px 20px;
+            border-radius: 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+            border: 1px solid transparent;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .traffic-row:hover, .checklist-item:hover { border-color: var(--ficde-naranja); transform: translateX(5px); }
+
+        .traffic-btn {
+            width: 35px; height: 35px;
+            border-radius: 50%; border: 2px solid #ddd;
+            cursor: pointer;
+            opacity: 0.3;
+        }
+
+        .traffic-btn.active { opacity: 1; transform: scale(1.2); border-color: var(--ficde-azul-dark); }
+
+        .bg-green { background: #4CAF50; }
+
+        .bg-yellow { background: #FFC107; }
+
+        .bg-red { background: #f44336; }
+
+        .check-box {
+            width: 24px; height: 24px;
+            border: 2px solid #ccc;
+            border-radius: 4px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 15px;
+        }
+
+        .checklist-item.selected { border-color: var(--ficde-naranja); background: #fff5f0; }
+
+        .checklist-item.selected .check-box { background: var(--ficde-naranja); border-color: var(--ficde-naranja); color: white; }
+
+        .feedback-area {
+            margin-top: 30px;
+            padding: 25px;
+            border-radius: 12px;
+            display: none;
+            animation: slideUp 0.4s;
+        }
+
+        .feedback-success { background: var(--verde-bg); color: #1b5e20; border-left: 6px solid var(--verde-exito); }
+
+        .feedback-retry { background: var(--naranja-bg); color: #bf360c; border-left: 6px solid #ef6c00; }
+
+        .feedback-fail { background: #cfd8dc; color: #37474f; border-left: 6px solid #455a64; }
+
+        #musicToggle {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: var(--ficde-naranja);
+            color: white;
+            border: none;
+            cursor: pointer;
+            z-index: 100;
+            font-size: 1.5rem;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.4);
+        }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @media (max-width: 768px) {
+            .activity-screen { grid-template-columns: 1fr; }
+            .tutor-sidebar { display: flex; align-items: center; gap: 20px; }
+            .fede-avatar-large { width: 80px; height: 80px; }
+            .tutor-bubble::after { display: none; }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- AUDIOS MP3 - Todos en la misma carpeta -->
+    <audio id="bgMusic" loop preload="auto">
+        <source src="chill-study-desk-focus-concentration-lofi-451180.mp3" type="audio/mpeg">
+    </audio>
+
+    <audio id="saludoInicial" preload="auto" src="saludoinicial.mp3"></audio>
+    <audio id="mensaje1Ejercicios" preload="auto" src="mensaje1ejercicios.mp3"></audio>
+    <audio id="mensaje2Ejercicios" preload="auto" src="mensaje2ejercicios.mp3"></audio>
+    <audio id="mensaje3Ejercicios" preload="auto" src="mensaje3ejercicios.mp3"></audio>
+    <audio id="mensaje4Ejercicios" preload="auto" src="mensaje4ejercicios.mp3"></audio>
+    <audio id="respuestaCorrecta" preload="auto" src="respuestacorrecta.mp3"></audio>
+    <audio id="primerError" preload="auto" src="primererror.mp3"></audio>
+    <audio id="segundoError" preload="auto" src="segundoerror.mp3"></audio>
+    <audio id="loLograste" preload="auto" src="lolograste.mp3"></audio>
+
+    <audio id="hoverSound" preload="auto" src="https://assets.mixkit.co/active_storage/sfx/2571/2571-preview.m4a"></audio>
+    <audio id="clickSound" preload="auto" src="https://assets.mixkit.co/active_storage/sfx/2568/2568-preview.m4a"></audio>
+    <audio id="successSound" preload="auto" src="https://assets.mixkit.co/active_storage/sfx/1435/1435-preview.m4a"></audio>
+
+    <button id="musicToggle" onclick="toggleMusic()">🔇</button>
+
+    <div class="container">
+        <header>
+            <div class="logo-container">
+                <img src="logo.png" alt="FICDE" class="logo-img" onerror="this.style.display='none'; document.getElementById('altLogo').style.display='block'">
+                <h2 id="altLogo" style="display:none; color:white; font-weight:800;">FICDE</h2>
+            </div>
+            <div class="module-tag">Módulo Asistencia Pre y Postoperatoria</div>
+        </header>
+
+        <div id="selectionScreen">
+            <div class="welcome-card">
+                <div class="fede-avatar-large" onclick="playAudio('saludoInicial')">
+                    <img src="personaje.gif" alt="Fede">
+                </div>
+                <h1 class="welcome-title">Espacio de Repaso Interactivo</h1>
+                <p style="color: var(--texto-secundario); font-size: 1.1rem;">Donde el conocimiento se convierte en acción</p>
+            </div>
+
+            <div class="blocks-grid">
+                <div class="block-card" onclick="startModule('sintesis')">
+                    <div class="block-icon">🧠</div>
+                    <div class="block-title">Síntesis</div>
+                    <div class="block-desc">Tipos de cirugía, factores de riesgo, efectos sobre necesidades básicas, fases del postoperatorio, cicatrización de heridas, vendajes, fajas y principios de bioseguridad.</div>
+                </div>
+
+                <div class="block-card" onclick="startModule('analisis')">
+                    <div class="block-icon">🔍</div>
+                    <div class="block-title">Análisis Crítico</div>
+                    <div class="block-desc">Valoración del riesgo quirúrgico, complicaciones respiratorias, hemorrágicas e infecciosas, impacto de la inmovilidad, criterios de movilización precoz y manejo seguro de cortopunzantes.</div>
+                </div>
+
+                <div class="block-card" onclick="startModule('escenarios')">
+                    <div class="block-icon">🎬</div>
+                    <div class="block-title">Escenarios</div>
+                    <div class="block-desc">Casos de ansiedad preoperatoria, vía aérea en inconsciente, shock y hemorragia, evisceración, dolor postoperatorio, íleo, flebitis, primeras deambulaciones y comunicación con la familia.</div>
+                </div>
+
+                <div class="block-card" onclick="startModule('practica')">
+                    <div class="block-icon">⚡</div>
+                    <div class="block-title">Práctica</div>
+                    <div class="block-desc">Checklist preoperatorio, preparación de piel, recepción del paciente, manejo de drenajes, cambio de apósitos, lavado de manos, vendajes y fajas, EPP y plan de deambulación temprana.</div>
+                </div>
+            </div>
+        </div>
+
+        <div id="activityScreen" class="activity-screen">
+            <div class="tutor-sidebar">
+                <div class="fede-avatar-large" style="width: 100px; height: 100px; border-color: var(--ficde-naranja);" onclick="replayTutorMessage()">
+                    <img src="personaje.gif" alt="Fede">
+                </div>
+                <div style="flex:1;">
+                    <h3 style="color:var(--ficde-naranja); margin-bottom:5px;">Tutor Fede</h3>
+                    <div class="tutor-bubble" id="tutorMessage"></div>
+                </div>
+            </div>
+
+            <div class="activity-content" id="activityContainer"></div>
+        </div>
+    </div>
+
+    <script>
+        // ===== GESTIÓN DE AUDIO MP3 =====
+        const audioFiles = {
+            saludoInicial: document.getElementById('saludoInicial'),
+            mensaje1: document.getElementById('mensaje1Ejercicios'),
+            mensaje2: document.getElementById('mensaje2Ejercicios'),
+            mensaje3: document.getElementById('mensaje3Ejercicios'),
+            mensaje4: document.getElementById('mensaje4Ejercicios'),
+            correcto: document.getElementById('respuestaCorrecta'),
+            error1: document.getElementById('primerError'),
+            error2: document.getElementById('segundoError'),
+            lolograste: document.getElementById('loLograste')
+        };
+
+        function playAudio(audioKey) {
+            if (audioFiles[audioKey]) {
+                audioFiles[audioKey].currentTime = 0;
+                audioFiles[audioKey].play().catch(err => console.log('Error al reproducir audio:', err));
+            }
+        }
+
+        const bgMusic = document.getElementById('bgMusic');
+        const clickSoundEl = document.getElementById('clickSound');
+        const successSoundEl = document.getElementById('successSound');
+        const hoverSoundEl = document.getElementById('hoverSound');
+
+        let musicOn = false;
+        let audioUnlocked = false;
+
+        function unlockAudio() {
+            if (audioUnlocked) return;
+            [clickSoundEl, successSoundEl, hoverSoundEl].forEach(a => {
+                a.volume = 0;
+                const p = a.play();
+                if (p) p.then(() => { a.pause(); a.currentTime = 0; a.volume = 1; }).catch(()=>{});
+            });
+            audioUnlocked = true;
+        }
+
+        document.addEventListener('pointerdown', unlockAudio, { once: true });
+        document.addEventListener('keydown', unlockAudio, { once: true });
+
+        function toggleMusic() {
+            unlockAudio();
+            if (!musicOn) {
+                bgMusic.volume = 0.1;
+                bgMusic.play().catch(() => {});
+                document.getElementById('musicToggle').innerText = '🎵';
+            } else {
+                bgMusic.pause();
+                document.getElementById('musicToggle').innerText = '🔇';
+            }
+            musicOn = !musicOn;
+        }
+
+        function playSound(type) {
+            if (!audioUnlocked) return;
+            try {
+                if (type === 'click') { clickSoundEl.currentTime=0; clickSoundEl.volume=0.8; clickSoundEl.play().catch(()=>{}); }
+                if (type === 'success') { successSoundEl.currentTime=0; successSoundEl.volume=0.8; successSoundEl.play().catch(()=>{}); }
+                if (type === 'hover') { hoverSoundEl.currentTime=0; hoverSoundEl.volume=0.2; hoverSoundEl.play().catch(()=>{}); }
+            } catch (e) {}
+        }
+
+        function wireUiSounds() {
+            document.querySelectorAll('.block-card, .btn-action, .checklist-item, .traffic-row, .fede-avatar-large').forEach(el => {
+                if (el.dataset.sound === '1') return;
+                el.dataset.sound = '1';
+                el.addEventListener('mouseenter', () => playSound('hover'));
+                el.addEventListener('click', () => playSound('click'));
+            });
+        }
+
+        window.addEventListener('load', wireUiSounds);
+
+        // ===== NORMALIZACIÓN DE TEXTO =====
+        function normalizar(txt) {
+            return txt
+                .normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+                .toLowerCase();
+        }
+
+       // ===== ACTIVIDADES: MÓDULO 8 – ASISTENCIA PRE Y POSTOPERATORIA ===
+const modules = {
+  sintesis: [
+    {
+      type: 'traffic',
+      badge: 'Cirugía',
+      title: 'Conceptos Básicos de Cirugía',
+      instruction: 'Marca en verde enunciados correctos sobre cirugía.',
+      items: [
+        { text: 'Es una alteración deliberada y planificada de estructuras anatómicas para tratar un proceso patológico', color: 'green' },
+        { text: 'Puede ser urgente, electiva u opcional', color: 'green' },
+        { text: 'No afecta las necesidades básicas del paciente', color: 'red' },
+        { text: 'Puede ser curativa, paliativa, reconstructiva o de extirpación', color: 'green' }
+      ],
+      tutor: 'Relacioná tipo de cirugía con finalidad: curar, aliviar, reconstruir o extirpar.',
+      explanation: 'La cirugía se clasifica por urgencia, magnitud y finalidad (curativa, paliativa, reconstructiva o ablativa), y siempre impacta en las necesidades básicas del paciente.'
+    },
+    {
+      type: 'checklist',
+      badge: 'Riesgo quirúrgico',
+      title: 'Factores de Riesgo',
+      instruction: 'Selecciona factores que aumentan el riesgo quirúrgico.',
+      items: [
+        { text: 'Edad extrema (muy joven o anciano)', correct: true },
+        { text: 'Enfermedades cardiovasculares o respiratorias', correct: true },
+        { text: 'Diabetes y mal estado nutricional', correct: true },
+        { text: 'Infecciones activas no controladas', correct: true }
+      ],
+      tutor: 'Pensá en reservas orgánicas, comorbilidades y estado general.',
+      explanation: 'Edad, comorbilidades, nutrición, infecciones, uso de fármacos y extensión de la cirugía condicionan complicaciones y recuperación.'
+    },
+    {
+      type: 'traffic',
+      badge: 'Preoperatorio',
+      title: 'Cuidado Preoperatorio Inmediato',
+      instruction: 'Marca en verde acciones propias del cuidado preoperatorio inmediato.',
+      items: [
+        { text: 'Baño e higiene de piel, cabello y uñas', color: 'green' },
+        { text: 'Retiro de prótesis dentales, maquillaje y esmalte', color: 'green' },
+        { text: 'Verificar firma del consentimiento informado', color: 'green' },
+        { text: 'Dar de comer libremente hasta poco antes de la cirugía', color: 'red' }
+      ],
+      tutor: 'El objetivo es reducir riesgos y preparar física y emocionalmente al paciente.',
+      explanation: 'En el preoperatorio se aseguran higiene, ayuno, vaciamiento vesical, documentación y administración de medicación prescrita.'
+    },
+    {
+      type: 'checklist',
+      badge: 'Postoperatorio',
+      title: 'Postoperatorio Inmediato',
+      instruction: 'Selecciona prioridades al recibir al paciente en recuperación.',
+      items: [
+        { text: 'Valorar nivel de conciencia y vía aérea', correct: true },
+        { text: 'Controlar signos vitales y saturación', correct: true },
+        { text: 'Observar apósitos, drenajes y venoclisis', correct: true },
+        { text: 'Garantizar seguridad, abrigo y comodidad', correct: true }
+      ],
+      tutor: 'Pensá en ABC primero y en registro preciso de todo lo observado.',
+      explanation: 'En el postoperatorio inmediato se vigilan respiración, circulación, estado neurológico, dolor, drenajes y accesos venosos.'
+    },
+    {
+      type: 'traffic',
+      badge: 'Complicaciones',
+      title: 'Urgencias Postoperatorias',
+      instruction: 'Marca en verde situaciones que constituyen urgencias postoperatorias.',
+      items: [
+        { text: 'Hemorragia con sangre roja fresca en apósito', color: 'green' },
+        { text: 'Signos de shock (hipotensión, taquicardia, piel fría)', color: 'green' },
+        { text: 'Evisceración (salida de vísceras por la herida)', color: 'green' },
+        { text: 'Leve molestia local sin cambios en signos vitales', color: 'yellow' }
+      ],
+      tutor: 'Estas situaciones requieren aviso inmediato al médico.',
+      explanation: 'Hemorragia, shock, evisceración e infección severa son complicaciones mayores que necesitan intervención urgente.'
+    },
+    {
+      type: 'checklist',
+      badge: 'Heridas',
+      title: 'Cicatrización de Heridas',
+      instruction: 'Selecciona afirmaciones correctas sobre cicatrización.',
+      items: [
+        { text: 'Toda herida inicia con una fase inflamatoria', correct: true },
+        { text: 'En primera intención los bordes están afrontados y la cicatriz es pequeña', correct: true },
+        { text: 'En segunda intención hay más tejido de granulación y cicatriz más grande', correct: true },
+        { text: 'La herida tiene gran resistencia en los primeros 5 días', correct: false }
+      ],
+      tutor: 'Recordá las fases: inflamación, fibroplasia y contracción.',
+      explanation: 'Las heridas quirúrgicas suelen cicatrizar por primera intención; las abiertas o infectadas lo hacen por segunda intención con más granulación.'
+    },
+    {
+      type: 'traffic',
+      badge: 'Vendajes',
+      title: 'Principios de Vendaje',
+      instruction: 'Marca en verde principios básicos para aplicar vendajes.',
+      items: [
+        { text: 'Vendar de distal a proximal', color: 'green' },
+        { text: 'Cubrir dos tercios de la vuelta anterior', color: 'green' },
+        { text: 'No iniciar ni terminar sobre la herida', color: 'green' },
+        { text: 'Apretar al máximo para que no se mueva', color: 'red' }
+      ],
+      tutor: 'El objetivo es sostén, compresión uniforme y protección sin comprometer circulación.',
+      explanation: 'Los vendajes circulares, en espiral, en ocho y recurrentes siguen normas para evitar isquemia y desplazamientos.'
+    },
+    {
+      type: 'checklist',
+      badge: 'Fajas',
+      title: 'Uso de Fajas',
+      instruction: 'Selecciona usos apropiados de fajas.',
+      items: [
+        { text: 'Fijar apósitos abdominales o perineales', correct: true },
+        { text: 'Dar soporte a músculos abdominales y mamas', correct: true },
+        { text: 'Proporcionar comodidad y sensación de contención', correct: true },
+        { text: 'Sustituir la movilización precoz', correct: false }
+      ],
+      tutor: 'La faja es apoyo, no reemplazo del ejercicio ni de la deambulación.',
+      explanation: 'Fajas abdominales, en T, de múltiples colas y mamarias se usan para sostener, comprimir y fijar apósitos.'
+    },
+    {
+      type: 'traffic',
+      badge: 'Bioseguridad',
+      title: 'Bioseguridad Básica',
+      instruction: 'Marca en verde principios de bioseguridad del módulo.',
+      items: [
+        { text: 'Lavar las manos antes y después de cada procedimiento', color: 'green' },
+        { text: 'Usar guantes y barreras según el riesgo', color: 'green' },
+        { text: 'Manejar todo paciente como potencialmente infectado', color: 'green' },
+        { text: 'Reencapuchar agujas manualmente luego de usar', color: 'red' }
+      ],
+      tutor: 'Las medidas universales se aplican siempre, sin depender del diagnóstico.',
+      explanation: 'Lavado de manos, uso de barreras, manejo seguro de cortopunzantes, ambientes seguros y residuos adecuados rompen la cadena epidemiológica.'
+    },
+    {
+      type: 'checklist',
+      badge: 'Lavado de manos',
+      title: 'Tipos de Lavado de Manos',
+      instruction: 'Selecciona tipos de lavado de manos descritos.',
+      items: [
+        { text: 'Lavado social', correct: true },
+        { text: 'Lavado clínico o antiséptico', correct: true },
+        { text: 'Lavado quirúrgico', correct: true },
+        { text: 'Lavado “opcional” solo si se ve suciedad', correct: false }
+      ],
+      tutor: 'Cada tipo tiene duración, producto y área de fricción definidos.',
+      explanation: 'El lavado social remueve flora transitoria; el clínico usa antiséptico; el quirúrgico reduce flora residente antes de intervenciones.'
+    }
+  ],
+
+  analisis: [
+    {
+      type: 'text',
+      badge: 'Riesgo',
+      title: 'Pacientes de Alto Riesgo',
+      instruction: '¿Por qué un paciente anciano diabético y obeso se considera de mayor riesgo quirúrgico?',
+      validation: (raw) => {
+        const v = normalizar(raw);
+        return (
+          v.includes('cicatriz') ||
+          v.includes('infecc') ||
+          v.includes('vascular') ||
+          v.includes('nutric') ||
+          v.includes('comorbil')
+        );
+      },
+      tutor: 'Integra obesidad, diabetes y circulación en tu explicación.',
+      explanation: 'La obesidad y la diabetes favorecen infecciones, dehiscencias y mala cicatrización, sumadas a menor reserva cardiovascular en el anciano.'
+    },
+    {
+      type: 'checklist',
+      badge: 'Necesidades',
+      title: 'Necesidades Básicas Afectadas',
+      instruction: 'Selecciona necesidades básicas que se alteran con la cirugía.',
+      items: [
+        { text: 'Oxigenación (anestesia, secreciones)', correct: true },
+        { text: 'Equilibrio hídrico y electrolitos', correct: true },
+        { text: 'Nutrición y eliminación intestinal/urinaria', correct: true },
+        { text: 'Comodidad, reposo, movilidad y seguridad', correct: true }
+      ],
+      tutor: 'El módulo repasa, necesidad por necesidad, los efectos de la cirugía.',
+      explanation: 'La cirugía impacta en respiración, temperatura, líquidos, nutrición, eliminación, movimiento, sueño, percepción y seguridad del paciente.'
+    },
+    {
+      type: 'traffic',
+      badge: 'Preoperatorio',
+      title: 'Enseñanza Preoperatoria',
+      instruction: 'Marca en verde objetivos de la enseñanza preoperatoria.',
+      items: [
+        { text: 'Disminuir ansiedad y temor a lo desconocido', color: 'green' },
+        { text: 'Explicar ejercicios respiratorios y de tos', color: 'green' },
+        { text: 'Informar sobre dolor esperado y su alivio', color: 'green' },
+        { text: 'Ocultar información para evitar preocupaciones', color: 'red' }
+      ],
+      tutor: 'La información adecuada reduce estrés y complicaciones.',
+      explanation: 'La educación preoperatoria mejora colaboración, disminuye ansiedad y favorece recuperación respiratoria y movilización precoz.'
+    },
+    {
+      type: 'checklist',
+      badge: 'Respiratorio',
+      title: 'Complicaciones Respiratorias',
+      instruction: 'Selecciona complicaciones respiratorias frecuentes en el postoperatorio.',
+      items: [
+        { text: 'Atelectasia', correct: true },
+        { text: 'Neumonía', correct: true },
+        { text: 'Broncoaspiración de vómito', correct: true },
+        { text: 'Resfrío común previo que se ignoró', correct: false }
+      ],
+      tutor: 'Un resfrío previo es un factor de riesgo, no la complicación en sí.',
+      explanation: 'La anestesia, el dolor y la inmovilidad favorecen atelectasias, neumonías y riesgo de aspiración si no se previene.'
+    },
+    {
+      type: 'traffic',
+      badge: 'Hemorragia',
+      title: 'Signos de Hemorragia',
+      instruction: 'Marca en verde signos que sugieren hemorragia postoperatoria.',
+      items: [
+        { text: 'Aumento rápido de exudado sanguinolento rojo vivo en apósito', color: 'green' },
+        { text: 'Pulso rápido y débil, hipotensión, piel fría y sudorosa', color: 'green' },
+        { text: 'Palidez intensa y mareos', color: 'green' },
+        { text: 'Temperatura ligeramente elevada al segundo día', color: 'yellow' }
+      ],
+      tutor: 'Vinculá signos vitales con pérdidas de volumen.',
+      explanation: 'Cambios en apósitos y signos de shock deben sospechar hemorragia y comunicarse de inmediato.'
+    },
+    {
+      type: 'checklist',
+      badge: 'Infección',
+      title: 'Indicadores de Infección de Herida',
+      instruction: 'Selecciona signos de infección local de herida.',
+      items: [
+        { text: 'Enrojecimiento, calor y dolor local', correct: true },
+        { text: 'Aumento de exudado purulento', correct: true },
+        { text: 'Fiebre y malestar general', correct: true },
+        { text: 'Herida seca, sin dolor y sin cambios', correct: false }
+      ],
+      tutor: 'La observación sistemática de la herida es clave para detectarlas precozmente.',
+      explanation: 'Infección local se manifiesta con rubor, calor, dolor, edema y secreción purulenta, pudiendo acompañarse de fiebre.'
+    },
+    {
+      type: 'traffic',
+      badge: 'Movilidad',
+      title: 'Ambulación Temprana',
+      instruction: 'Marca en verde beneficios de la movilización precoz.',
+      items: [
+        { text: 'Disminuye complicaciones respiratorias y trombóticas', color: 'green' },
+        { text: 'Mejora el peristaltismo intestinal', color: 'green' },
+        { text: 'Reduce pérdida de masa muscular', color: 'green' },
+        { text: 'Contradice el proceso de cicatrización', color: 'red' }
+      ],
+      tutor: 'Se demostró en guerra que levantarse temprano mejora el pronóstico.',
+      explanation: 'La deambulación precoz mejora ventilación, circulación, tono muscular e intestino, reduciendo trombosis y estreñimiento.'
+    },
+    {
+      type: 'checklist',
+      badge: 'Vendaje/Herida',
+      title: 'Principios en el Cambio de Apósitos',
+      instruction: 'Selecciona principios correctos al cambiar apósitos.',
+      items: [
+        { text: 'Lavado de manos antes y después', correct: true },
+        { text: 'Exponer la herida el menor tiempo posible', correct: true },
+        { text: 'Proteger el campo de corrientes de aire', correct: true },
+        { text: 'Hablar directamente sobre la herida descubierta', correct: false }
+      ],
+      tutor: 'El aire, la humedad y las gotas respiratorias son vehículos de microorganismos.',
+      explanation: 'Al cambiar apósitos se cuida el ambiente, se usan técnicas estériles y se minimiza el tiempo de exposición.'
+    },
+    {
+      type: 'traffic',
+      badge: 'Bioseguridad',
+      title: 'Manejo de Cortopunzantes',
+      instruction: 'Marca en verde prácticas correctas con cortopunzantes.',
+      items: [
+        { text: 'Descartar agujas en contenedor rígido sin reencapuchar', color: 'green' },
+        { text: 'No llenar el contenedor más de dos tercios', color: 'green' },
+        { text: 'No introducir la mano dentro del contenedor', color: 'green' },
+        { text: 'Doblar o partir agujas antes de desechar', color: 'red' }
+      ],
+      tutor: 'Un mal manejo expone al equipo a hepatitis y VIH, entre otros.',
+      explanation: 'Los objetos cortantes se eliminan inmediatamente en contenedores específicos, sin manipulación adicional.'
+    },
+    {
+      type: 'text',
+      badge: 'Registro',
+      title: 'Importancia del Registro',
+      instruction: '¿Por qué es crítico un registro detallado de signos, heridas, drenajes y cuidados en el postoperatorio?',
+      validation: (raw) => {
+        const v = normalizar(raw);
+        return (
+          v.includes('seguim') ||
+          v.includes('comunic') ||
+          v.includes('continuidad') ||
+          v.includes('evidencia') ||
+          v.includes('decisiones')
+        );
+      },
+      tutor: 'Pensá en continuidad de cuidados y detección precoz de complicaciones.',
+      explanation: 'El registro permite vigilar la evolución, coordinar al equipo, documentar complicaciones y fundamentar decisiones terapéuticas.'
+    }
+  ],
+
+  escenarios: [
+    {
+      type: 'text',
+      badge: 'Preoperatorio',
+      title: 'Paciente Muy Ansioso',
+      instruction: 'Paciente programado para cirugía mayor manifiesta miedo intenso y muchas preguntas. ¿Qué harías dentro de tu rol para ayudarlo?',
+      validation: (raw) => {
+        const v = normalizar(raw);
+        return (
+          v.includes('escuchar') ||
+          v.includes('explicar') ||
+          v.includes('informar') ||
+          v.includes('tranquil') ||
+          v.includes('pregunta')
+        );
+      },
+      tutor: 'El miedo a lo desconocido se maneja con información clara y contención.',
+      explanation: 'Se debe escuchar, brindar información sencilla sobre el proceso, ejercicios y cuidados, y derivar dudas específicas al equipo médico/enfermero.'
+    },
+    {
+      type: 'traffic',
+      badge: 'Vía aérea',
+      title: 'Postoperatorio Inconsciente',
+      instruction: 'Marca en verde conductas correctas con un paciente inconsciente que llega de quirófano.',
+      items: [
+        { text: 'Colocarlo en decúbito lateral con cara ligeramente hacia abajo', color: 'green' },
+        { text: 'Retirar almohadas para evitar oclusión de la vía aérea', color: 'green' },
+        { text: 'Elevar el brazo superior sobre almohada para expansibilidad torácica', color: 'green' },
+        { text: 'Dejarlo en decúbito supino plano sin vigilancia', color: 'red' }
+      ],
+      tutor: 'La prioridad es mantener vía aérea permeable y prevenir aspiración.',
+      explanation: 'La posición lateral y el control de secreciones y vómito reducen riesgo de obstrucción de vía aérea y broncoaspiración.'
+    },
+    {
+      type: 'checklist',
+      badge: 'Shock',
+      title: 'Sospecha de Shock',
+      instruction: 'Paciente postoperado presenta TA baja, pulso rápido y piel fría. Selecciona acciones inmediatas.',
+      items: [
+        { text: 'Avisar de inmediato al enfermero/médico', correct: true },
+        { text: 'Controlar signos vitales con mayor frecuencia', correct: true },
+        { text: 'Revisar apósitos y drenajes buscando sangrado', correct: true },
+        { text: 'Levantarlo para caminar para “activar la circulación”', correct: false }
+      ],
+      tutor: 'Es posible shock hipovolémico por hemorragia oculta.',
+      explanation: 'El shock requiere valoración médica urgente, monitoreo estrecho y control de posibles fuentes de pérdida de volumen.'
+    },
+    {
+      type: 'traffic',
+      badge: 'Evisceración',
+      title: 'Herida Abierta',
+      instruction: 'Marca en verde acciones correctas ante una evisceración.',
+      items: [
+        { text: 'Cubrir vísceras con gasas estériles humedecidas en solución salina', color: 'green' },
+        { text: 'No intentar reintroducir las vísceras', color: 'green' },
+        { text: 'Avisar de inmediato al médico', color: 'green' },
+        { text: 'Retirar vendajes y dejar la herida al aire', color: 'red' }
+      ],
+      tutor: 'Es una urgencia quirúrgica que exige protección rápida del tejido expuesto.',
+      explanation: 'La evisceración debe protegerse con apósitos húmedos estériles y requiere cirugía inmediata.'
+    },
+    {
+      type: 'checklist',
+      badge: 'Dolor',
+      title: 'Dolor Postoperatorio',
+      instruction: 'Paciente refiere dolor intenso al respirar profundo tras cirugía abdominal. ¿Cómo podés ayudar dentro de tu rol?',
+      items: [
+        { text: 'Avisar para valorar analgesia', correct: true },
+        { text: 'Enseñar a sostener una almohada sobre la incisión al toser', correct: true },
+        { text: 'Animar a usar técnica de respiración profunda y pausada', correct: true },
+        { text: 'Pedirle que evite toser para no sentir dolor', correct: false }
+      ],
+      tutor: 'El dolor no debe impedir toser y ventilar bien.',
+      explanation: 'Sujetar la incisión y usar analgesia adecuada permiten ejercicios respiratorios para prevenir complicaciones pulmonares.'
+    },
+    {
+      type: 'traffic',
+      badge: 'Intestinal',
+      title: 'Retorno del Tránsito',
+      instruction: 'Marca en verde signos de recuperación de la función intestinal.',
+      items: [
+        { text: 'Presencia de ruidos intestinales auscultables', color: 'green' },
+        { text: 'Eliminación de gases por recto', color: 'green' },
+        { text: 'Primeras heces postoperatorias', color: 'green' },
+        { text: 'Ausencia total de ruidos y distensión progresiva', color: 'red' }
+      ],
+      tutor: 'El médico suele esperar estos signos antes de indicar dieta sólida.',
+      explanation: 'Ruidos intestinales y expulsión de gases indican que el intestino recupera su motilidad tras la cirugía.'
+    },
+    {
+      type: 'checklist',
+      badge: 'Flebitis',
+      title: 'Sospecha de Flebitis',
+      instruction: 'Selecciona signos que te harían sospechar flebitis en una extremidad.',
+      items: [
+        { text: 'Enrojecimiento y calor local', correct: true },
+        { text: 'Dolor y sensibilidad a lo largo de la vena', correct: true },
+        { text: 'Edema localizado', correct: true },
+        { text: 'Deseo de caminar más', correct: false }
+      ],
+      tutor: 'No masajear la zona si se sospecha trombo.',
+      explanation: 'Flebitis predispone a trombos y embolias; requiere valoración médica sin masaje sobre la vena afectada.'
+    },
+    {
+      type: 'traffic',
+      badge: 'Ambulación',
+      title: 'Primer Levantamiento',
+      instruction: 'Marca en verde medidas de seguridad al levantar por primera vez al paciente.',
+      items: [
+        { text: 'Colocar la cama baja y liberar el entorno', color: 'green' },
+        { text: 'Sentar al paciente al borde de la cama y observar mareos', color: 'green' },
+        { text: 'Tener una silla cercana por si se siente débil', color: 'green' },
+        { text: 'Dejarlo caminar solo por el pasillo para que gane confianza', color: 'red' }
+      ],
+      tutor: 'El primer levantamiento requiere acompañamiento estrecho.',
+      explanation: 'Se debe prevenir caídas, hipotensión ortostática y desconexión de tubos y venoclisis.'
+    },
+    {
+      type: 'checklist',
+      badge: 'Familia',
+      title: 'Información a la Familia',
+      instruction: 'Selecciona datos importantes que suelen interesar a la familia tras la cirugía.',
+      items: [
+        { text: 'Cómo fue la cirugía en términos generales', correct: true },
+        { text: 'Dónde está el paciente y cuándo pueden verlo', correct: true },
+        { text: 'Qué tubos, drenajes o aparatos verán al llegar', correct: true },
+        { text: 'Detalles técnicos complejos de la anestesia', correct: false }
+      ],
+      tutor: 'La familia también experimenta ansiedad y necesita información clara.',
+      explanation: 'Informar de forma simple sobre estado general, ubicación y equipamiento reduce ansiedad y mejora la colaboración.'
+    },
+    {
+      type: 'traffic',
+      badge: 'Prioridades',
+      title: 'Priorizar Problemas',
+      instruction: 'Marca en verde el problema que debe abordarse primero.',
+      items: [
+        { text: 'Paciente con dificultad respiratoria evidente', color: 'green' },
+        { text: 'Paciente con dolor 8/10 pero respiración estable', color: 'yellow' },
+        { text: 'Paciente con apósito ligeramente húmedo, sin cambios hemodinámicos', color: 'yellow' },
+        { text: 'Paciente con insomnio la primera noche', color: 'yellow' }
+      ],
+      tutor: 'Aplicá siempre el enfoque ABC para priorizar.',
+      explanation: 'La alteración respiratoria supone riesgo vital inmediato, por encima de molestias sin compromiso de ABC.'
+    }
+  ],
+
+  practica: [
+    {
+      type: 'checklist',
+      badge: 'Check-in pre',
+      title: 'Checklist Preoperatorio',
+      instruction: 'Selecciona ítems que deben verificarse antes de enviar al paciente a quirófano.',
+      items: [
+        { text: 'Identificación correcta del paciente', correct: true },
+        { text: 'Consentimiento informado firmado en la historia', correct: true },
+        { text: 'Ayuno según indicación', correct: true },
+        { text: 'Retiro de prótesis, joyas y esmalte', correct: true }
+      ],
+      tutor: 'Muchos errores se previenen con un checklist sistemático.',
+      explanation: 'La seguridad quirúrgica exige confirmación de identidad, procedimiento, ayuno y preparación física adecuada.'
+    },
+    {
+      type: 'traffic',
+      badge: 'Piel',
+      title: 'Preparación de la Piel',
+      instruction: 'Marca en verde prácticas correctas al preparar la piel para cirugía.',
+      items: [
+        { text: 'Realizar higiene cuidadosa de la zona operatoria', color: 'green' },
+        { text: 'Retirar vello solo si es necesario para la técnica', color: 'green' },
+        { text: 'Preferir maquinilla eléctrica a cuchilla', color: 'green' },
+        { text: 'Rasurar muchas horas antes sin indicación', color: 'red' }
+      ],
+      tutor: 'El rasurado inadecuado aumenta riesgo de infección.',
+      explanation: 'La preparación inmediata con maquinilla y antiséptico reduce microtraumas e infecciones.'
+    },
+    {
+      type: 'checklist',
+      badge: 'Post-op inmediato',
+      title: 'Recepción del Paciente en Sala',
+      instruction: 'Selecciona pasos al recibir al paciente desde recuperación.',
+      items: [
+        { text: 'Tomar signos vitales y compararlos con registros previos', correct: true },
+        { text: 'Valorar estado de conciencia y confort', correct: true },
+        { text: 'Revisar apósitos, drenajes y sondas', correct: true },
+        { text: 'Registrar hora de llegada y observaciones', correct: true }
+      ],
+      tutor: 'La transición de áreas críticas requiere observación y registro minuciosos.',
+      explanation: 'Una recepción estructurada permite detectar tempranamente deterioros y documentar el estado inicial.'
+    },
+    {
+      type: 'traffic',
+      badge: 'Drenajes',
+      title: 'Manejo de Drenajes',
+      instruction: 'Marca en verde cuidados correctos de drenajes quirúrgicos.',
+      items: [
+        { text: 'Mantener drenajes por debajo del nivel de la herida', color: 'green' },
+        { text: 'Vigilar volumen, color y aspecto del drenado', color: 'green' },
+        { text: 'Pinzar drenajes sin indicación para “guardar líquido”', color: 'red' },
+        { text: 'Asegurar fijación para evitar tracciones accidentales', color: 'green' }
+      ],
+      tutor: 'Los drenajes ayudan a evitar colecciones y deben mantenerse permeables.',
+      explanation: 'La posición, fijación y observación periódica del drenado son funciones claves del equipo de enfermería.'
+    },
+    {
+      type: 'checklist',
+      badge: 'Cambio de apósito',
+      title: 'Técnica de Cambio de Apósito',
+      instruction: 'Selecciona buenas prácticas al cambiar un apósito quirúrgico.',
+      items: [
+        { text: 'Preparar ambiente: cerrar ventanas y reducir corrientes de aire', correct: true },
+        { text: 'Tener todo el material listo antes de descubrir la herida', correct: true },
+        { text: 'Usar técnica estéril con pinzas o guantes estériles', correct: true },
+        { text: 'Reutilizar gasas si “quedaron limpias”', correct: false }
+      ],
+      tutor: 'Cada exposición de la herida es una oportunidad de contaminación.',
+      explanation: 'La planificación, el material estéril y la mínima manipulación protegen la herida y favorecen la cicatrización.'
+    },
+    {
+      type: 'traffic',
+      badge: 'Lavado social',
+      title: 'Lavado de Manos Social',
+      instruction: 'Marca en verde pasos del lavado de manos social.',
+      items: [
+        { text: 'Retirar anillos, pulseras y reloj', color: 'green' },
+        { text: 'Frotar todas las caras de manos y dedos unos 40 segundos', color: 'green' },
+        { text: 'Secar con toalla descartable y cerrar el grifo con ella', color: 'green' },
+        { text: 'Enjuagar rápido sin usar jabón', color: 'red' }
+      ],
+      tutor: 'La técnica correcta remueve la mayoría de la flora transitoria.',
+      explanation: 'El lavado social periódico es la medida más efectiva para prevenir infecciones cruzadas.'
+    },
+    {
+      type: 'checklist',
+      badge: 'Vendaje',
+      title: 'Revisión del Vendaje',
+      instruction: 'Selecciona aspectos a revisar después de colocar un vendaje.',
+      items: [
+        { text: 'Color y temperatura distal de la piel', correct: true },
+        { text: 'Llenado capilar y sensibilidad', correct: true },
+        { text: 'Ausencia de dolor por compresión excesiva', correct: true },
+        { text: 'Que el vendaje quede lo más apretado posible', correct: false }
+      ],
+      tutor: 'Un vendaje puede comprometer la circulación si no se controla.',
+      explanation: 'La inspección distal previene isquemia y daño neurológico asociado a vendajes demasiado ajustados.'
+    },
+    {
+      type: 'traffic',
+      badge: 'Faja',
+      title: 'Colocación de Faja Abdominal',
+      instruction: 'Marca en verde recomendaciones para colocar una faja abdominal.',
+      items: [
+        { text: 'Ajustarla para dar soporte sin dificultar respiración', color: 'green' },
+        { text: 'Verificar que no haga pliegues que irriten la piel', color: 'green' },
+        { text: 'Recolocarla si se desplaza o ensucia', color: 'green' },
+        { text: 'Colocarla tan ajustada que impida la expansión torácica', color: 'red' }
+      ],
+      tutor: 'La faja no debe aumentar el riesgo de complicaciones respiratorias.',
+      explanation: 'La faja debe proporcionar soporte y confort sin limitar la ventilación ni lesionar la piel.'
+    },
+    {
+      type: 'checklist',
+      badge: 'Bioseguridad',
+      title: 'Equipo de Protección Personal',
+      instruction: 'Selecciona situaciones que requieren EPP adicional (más de guantes simples).',
+      items: [
+        { text: 'Procedimientos con riesgo de salpicaduras de sangre', correct: true },
+        { text: 'Curación de heridas muy exudativas', correct: true },
+        { text: 'Manejo de drenajes y aspiraciones', correct: true },
+        { text: 'Toma de TA en paciente estable, sin exposición a fluidos', correct: false }
+      ],
+      tutor: 'Mascarilla, gafas y delantal protegen mucosas y ropa del trabajador.',
+      explanation: 'El EPP se adapta al riesgo: guantes, mascarilla, gafas y delantal se indican ante posibles aerosoles o salpicaduras.'
+    },
+    {
+      type: 'traffic',
+      badge: 'Deambulación',
+      title: 'Plan de Deambulación',
+      instruction: 'Marca en verde estrategias para implementar la ambulación temprana.',
+      items: [
+        { text: 'Coordinar con el equipo médico el momento de inicio', color: 'green' },
+        { text: 'Acompañar y apoyar físicamente al paciente al levantarse', color: 'green' },
+        { text: 'Aumentar progresivamente tiempo y distancia de caminata', color: 'green' },
+        { text: 'Evitar levantarse hasta que haya pasado una semana', color: 'red' }
+      ],
+      tutor: 'Repasá las ventajas demostradas de la ambulación temprana.',
+      explanation: 'Un plan gradual y supervisado de deambulación reduce complicaciones y favorece la recuperación funcional.'
+    }
+  ]
+};
+
+        let currentModule = '';
+        let currentIndex = 0;
+        let attemptCount = 0;
+        let lastAudioModule = null;
+
+        // ===== MAPEO DE MÓDULOS A AUDIOS =====
+        const moduloAudioMap = {
+            'sintesis': 'mensaje1',
+            'analisis': 'mensaje2',
+            'escenarios': 'mensaje3',
+            'practica': 'mensaje4'
+        };
+
+        function startModule(id) {
+            playSound('click');
+            currentModule = id;
+            currentIndex = 0;
+            attemptCount = 0;
+            lastAudioModule = id;
+
+            // Reproducir el audio del módulo correspondiente
+            const audioKey = moduloAudioMap[id];
+            if (audioKey) {
+                playAudio(audioKey);
+            }
+
+            document.getElementById('selectionScreen').style.display = 'none';
+            document.getElementById('activityScreen').classList.add('active');
+
+            setTimeout(loadActivity, 300);
+        }
+
+        function loadActivity() {
+            attemptCount = 0;
+
+            if (currentIndex >= modules[currentModule].length) {
+                // Reproducir "lolograste.mp3" al terminar TODAS las preguntas
+                playAudio('lolograste');
+                playSound('success');
+                alert('¡Excelente! Completaste este bloque.');
+                setTimeout(() => {
+                    location.reload();
+                }, 2000);
+                return;
+            }
+
+            const data = modules[currentModule][currentIndex];
+            const container = document.getElementById('activityContainer');
+
+            const msg = `Pregunta ${currentIndex + 1} de ${modules[currentModule].length}: ${data.tutor}`;
+            document.getElementById('tutorMessage').innerText = msg;
+
+            let html = `<span class="act-badge">${data.badge}</span>
+                        <h2 class="act-title">${data.title}</h2>
+                        <p class="act-instruction">${data.instruction}</p>`;
+
+            if (data.type === 'text') {
+                html += `<textarea id="txtInput" class="student-input" placeholder="Escribe tu respuesta con tus palabras..."></textarea>`;
+            } else if (data.type === 'blanks') {
+                html += `<div style="font-size:1.2rem; line-height:2.5;">`;
+                data.blanks.forEach((b, i) => {
+                    html += `${i + 1}. <input type="text" class="fill-input" data-ans="${b}"> <br>`;
+                });
+                html += `</div>`;
+            } else if (data.type === 'traffic') {
+                data.items.forEach((item, i) => {
+                    html += `<div class="traffic-row" id="row-${i}">
+                                <span>${item.text}</span>
+                                <div style="display:flex; gap:10px;">
+                                    <div class="traffic-btn bg-green" onclick="selTraffic(${i}, 'green')"></div>
+                                    <div class="traffic-btn bg-yellow" onclick="selTraffic(${i}, 'yellow')"></div>
+                                    <div class="traffic-btn bg-red" onclick="selTraffic(${i}, 'red')"></div>
+                                </div>
+                            </div>`;
+                });
+            } else if (data.type === 'checklist') {
+                data.items.forEach((item) => {
+                    html += `<div class="checklist-item" onclick="toggleCheck(this)" data-correct="${item.correct}">
+                                <div class="check-box"></div>
+                                <span>${item.text}</span>
+                            </div>`;
+                });
+            }
+
+            html += `<div id="feedback" class="feedback-area"></div>
+                     <button id="btnCheck" class="btn-action" onclick="validate()">Verificar respuesta</button>
+                     <button class="btn-action btn-back" onclick="location.reload()">Salir al menú</button>`;
+
+            container.innerHTML = html;
+            wireUiSounds();
+        }
+
+        let trafficAns = {};
+
+        function selTraffic(idx, color) {
+            trafficAns[idx] = color;
+            const row = document.getElementById(`row-${idx}`);
+            row.querySelectorAll('.traffic-btn').forEach(b => b.classList.remove('active'));
+            row.querySelector(`.bg-${color}`).classList.add('active');
+            playSound('click');
+        }
+
+        function toggleCheck(el) {
+            el.classList.toggle('selected');
+            el.querySelector('.check-box').innerText = el.classList.contains('selected') ? '✓' : '';
+
+            if (el.classList.contains('selected')) {
+                el.style.borderColor = 'var(--ficde-naranja)';
+                el.querySelector('.check-box').style.background = 'var(--ficde-naranja)';
+                el.querySelector('.check-box').style.borderColor = 'var(--ficde-naranja)';
+                el.querySelector('.check-box').style.color = 'white';
+            } else {
+                el.style.borderColor = 'transparent';
+                el.querySelector('.check-box').style.background = 'transparent';
+                el.querySelector('.check-box').style.borderColor = '#ccc';
+            }
+
+            playSound('click');
+        }
+
+        function validate() {
+            const data = modules[currentModule][currentIndex];
+            const feedback = document.getElementById('feedback');
+            let isCorrect = false;
+
+            if (data.type === 'text') {
+                const val = document.getElementById('txtInput').value;
+                isCorrect = data.validation(val);
+            } else if (data.type === 'blanks') {
+                const inputs = document.querySelectorAll('.fill-input');
+                let hits = 0;
+                inputs.forEach(inp => {
+                    const v = normalizar(inp.value);
+                    const ans = normalizar(inp.dataset.ans);
+                    if (v.length > 1 && ans.startsWith(v.slice(0, Math.max(2, Math.min(v.length, ans.length))))) hits++;
+                });
+                isCorrect = (hits === data.blanks.length);
+            } else if (data.type === 'traffic') {
+                let hits = 0;
+                data.items.forEach((item, i) => { if (trafficAns[i] === item.color) hits++; });
+                isCorrect = (hits === data.items.length);
+            } else if (data.type === 'checklist') {
+                let correct = true;
+                document.querySelectorAll('.checklist-item').forEach(item => {
+                    const sel = item.classList.contains('selected');
+                    const should = item.dataset.correct === 'true';
+                    if (sel !== should) correct = false;
+                });
+                isCorrect = correct;
+            }
+
+            feedback.style.display = 'block';
+
+            if (isCorrect) {
+                playAudio('correcto');
+                playSound('success');
+                feedback.className = 'feedback-area feedback-success';
+                feedback.innerHTML = `<strong>¡Muy bien!</strong><br>${data.explanation}`;
+                document.getElementById('btnCheck').innerText = 'Siguiente pregunta →';
+                document.getElementById('btnCheck').onclick = () => { currentIndex++; loadActivity(); };
+            } else {
+                attemptCount++;
+
+                if (attemptCount < 2) {
+                    playAudio('error1');
+                    feedback.className = 'feedback-area feedback-retry';
+                    feedback.innerHTML = `<strong>Buen intento.</strong> Revisá tu respuesta. Pista: ${data.tutor}`;
+                } else {
+                    playAudio('error2');
+                    feedback.className = 'feedback-area feedback-fail';
+                    feedback.innerHTML = `<strong>No pasa nada, aprendamos juntos:</strong><br>${data.explanation}`;
+                    document.getElementById('btnCheck').innerText = 'Entendido, continuar →';
+                    document.getElementById('btnCheck').onclick = () => { currentIndex++; loadActivity(); };
+                }
+            }
+        }
+
+        function replayTutorMessage() {
+            // Replay del último audio de módulo reproducido
+            if (lastAudioModule) {
+                const audioKey = moduloAudioMap[lastAudioModule];
+                if (audioKey) {
+                    playAudio(audioKey);
+                }
+            }
+        }
+    </script>
+</body>
+</html>
